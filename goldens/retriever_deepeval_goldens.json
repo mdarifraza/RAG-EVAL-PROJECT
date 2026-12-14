@@ -1,0 +1,92 @@
+[
+  {
+    "id": "g001",
+    "query": "How do reference based and reference free evaluations differ regarding golden datasets and answer keys?",
+    "ideal_answer": "Reference-based evaluations use a golden dataset with an answer key to compare chatbot responses, while reference-free evaluations do not rely on any golden dataset or answer key.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g002",
+    "query": "How does mathematics capability impact scientific computing compared to financial modeling and engineering simulations?",
+    "ideal_answer": "Mathematics capability is crucial across scientific computing, financial modeling, and engineering simulations because all these fields rely heavily on complex calculations and data analysis. Strong mathematical skills enable accurate modeling, simulation, and problem-solving, which are essential for developing reliable applications in each domain.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g003",
+    "query": "How does relying on single-benchmark leaderboards limit understanding of a model's overall performance?",
+    "ideal_answer": "Relying on single-benchmark leaderboards limits understanding of a model's overall performance because they provide a very narrow view, showing results only on one specific benchmark without reflecting how the model performs across diverse tasks or datasets.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g004",
+    "query": "Outline the tri-phase protocol for candidate model filtration via LLM leaderboard metrics.",
+    "ideal_answer": "The tri-phase protocol involves:  \n1. Writing down clear requirements based on the problem statement.  \n2. Using LLM leaderboards to shortlist 5-10 candidate models that meet these requirements (leaderboards serve for filtration, not final selection).  \n3. Running custom model evaluations on these candidates and selecting the best-performing model.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g005",
+    "query": "Compare the challenges and strategies of frequent versus infrequent monitoring in large-scale systems.",
+    "ideal_answer": "Frequent monitoring in large-scale systems allows timely detection of issues but is often impractical due to the sheer volume of data, making it difficult to track everything continuously. Infrequent monitoring reduces resource use but risks missing critical events. Therefore, a balanced strategy involves monitoring at certain intervals (e.g., once a day) to manage scale while still capturing essential system behavior. This approach acknowledges that continuous tracking is not always feasible, so selecting appropriate monitoring frequency is key.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g006",
+    "query": "If an LLM app faced simultaneous latency, safety, and correctness failures, how would multiple eval pipelines mitigate risks?",
+    "ideal_answer": "Multiple eval pipelines address simultaneous latency, safety, and correctness failures by independently evaluating each risk category. This ensures that failure points in one aspect do not go unnoticed, allowing targeted detection and mitigation for each issue, thereby reducing overall risk in the LLM application.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g007",
+    "query": "How to programmatically quantify chatbot helpfulness using a 50-question diverse dataset?",
+    "ideal_answer": "Programmatically quantifying chatbot helpfulness using a 50-question diverse dataset is challenging because helpfulness is nuanced and often requires human judgment. However, you can approximate it by defining measurable metrics such as response accuracy, relevance, completeness, and user satisfaction scores collected via feedback. Automated methods include comparing chatbot answers against a set of expected responses using similarity measures (e.g., BLEU, ROUGE) or leveraging user interaction data like resolution rates and response times. Still, combining these with human evaluation provides a more reliable assessment.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g008",
+    "query": "What advantages arise from prioritizing extensive theoretical overviews before initiating practical data science sessions?",
+    "ideal_answer": "Prioritizing extensive theoretical overviews helps learners grasp multiple perspectives and build a strong foundation, making practical sessions more meaningful. This approach enables better understanding, encourages deeper questions, and enhances exploration during hands-on activities, as supported by the experience shared in the context.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g009",
+    "query": "If our own API fails during a major cricket event, how might fan backlash and data accuracy issues escalate?",
+    "ideal_answer": "If your own API fails during a major cricket event, fan backlash could be severe because cricket fans are very particular and quick to spot errors. Incorrect or missing data may lead fans to publicly highlight mistakes, damaging your reputation. Since correctness is crucial, any downtime or inaccuracies can escalate trust issues and negative market perception.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g010",
+    "query": "How do question counts and difficulty levels differ among GPQA's main, extended, and diamond sets?",
+    "ideal_answer": "GPQA's main set has 443 questions, the extended set includes all questions totaling 546, and the diamond set contains 198 of the most difficult questions. The diamond set is a subset of the main set, focusing on the hardest problems.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g011",
+    "query": "Classify rare drift variants impacting AI models beyond data and concept drift.",
+    "ideal_answer": "Beyond data and concept drift, rare drift variants impacting AI models include model drift—where the model's performance degrades over time despite stable data—and expectation drift, where user expectations change (e.g., a shift in user demographics) causing dissatisfaction despite unchanged model outputs.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g012",
+    "query": "Why use Model evals to compare models and track improvements before deployment decisions?",
+    "ideal_answer": "Model evals allow AI engineers to easily compare multiple models and objectively determine which is best for their application. They provide measurable metrics to track whether new models truly improve over existing ones, enabling informed deployment decisions based on data rather than assumptions.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g013",
+    "query": "If GPT 5.6 Terra faced 20 brutal questions, how might error rates evolve beyond current results?",
+    "ideal_answer": "Given that GPT 5.6 Terra has so far faced 11 brutal questions with 3 failures, if it encounters 20 brutal questions, the error rate may increase proportionally, potentially resulting in around 5 to 6 errors, reflecting the higher difficulty of these questions.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g014",
+    "query": "Explain how the shift to practical sessions prioritizes application evals over model evals in LLM evals.",
+    "ideal_answer": "The shift to practical sessions prioritizes application evals over model evals by focusing hands-on activities on real-world use cases rather than theoretical model assessments. Since the course initially emphasized application evals, moving to practical work allows students to directly engage with and evaluate applications, building on their theoretical understanding for better appreciation and effectiveness.",
+    "source": "TODO-verify"
+  },
+  {
+    "id": "g015",
+    "query": "How do MMLU, truthful QA, AGI eval, and GPQA benchmarks differ in testing model capabilities and knowledge breadth?",
+    "ideal_answer": "MMLU serves as the foundational benchmark testing broad knowledge across multiple subjects. Truthful QA focuses on assessing a model's honesty by requiring direct answers without options, ensuring it doesn't produce blatantly wrong responses. AGI eval introduces new benchmarks rather than repurposing existing exams, aiming for more innovative evaluation. GPQA tests the model's breadth of knowledge beyond what MMLU covers, addressing limitations as MMLU became saturated.",
+    "source": "TODO-verify"
+  }
+]
