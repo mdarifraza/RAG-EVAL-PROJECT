@@ -20,7 +20,7 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import FaithfulnessMetric, AnswerRelevancyMetric
 
 from src.generator import generate   # your generator: generate(query, context) -> answer
-#from evals.harness import load_goldens, summarize_by_metric, print_summary
+from evals.harness import load_goldens, summarize_by_metric, print_summary
 
 load_dotenv()
 
@@ -28,9 +28,9 @@ GOLDEN_PATH = r"F:\RAG-EVAL-PROJECT\goldens\faithfulness.json"
 JUDGE_MODEL = "gpt-4o-mini"   # NOTE: differs from the other evals (gpt-4o-mini)
 THRESHOLD = 0.7
 
-def load_goldens(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+# def load_goldens(path):
+#     with open(path, "r", encoding="utf-8") as f:
+#         return json.load(f)
 
 
 def run():
@@ -68,34 +68,33 @@ def run():
 
     # 4. EVALUATE --- runs the metrics on every case, prints a report
     result = evaluate(test_cases=test_cases, metrics=metrics)
-    return result
-    #return summarize_by_metric(result)
+    return summarize_by_metric(result)
 # MAIN
 # ============================================================
 
-if __name__ == "__main__":
-    print("Starting generator evaluation...")
-
-    results = run()
-
-    print("\n" + "=" * 60)
-    print("GENERATOR EVALUATION COMPLETED")
-    print("=" * 60)
-
-    print("\nMETRICS:")
-    print("-" * 60)
-
-    print(f"Faithfulness       : {results[0].score:.2f}")
-    print(f"Answer Relevancy   : {results[1].score:.2f}")
-
-    print(f"Threshold          : {THRESHOLD}")
-
-    if results[0].success and results[1].success:
-        print("Status             : PASS")
-    else:
-        print("Status             : FAIL")
-
-    print("=" * 60)
-
 # if __name__ == "__main__":
-#     print_summary("generator", run())
+#     print("Starting generator evaluation...")
+
+#     results = run()
+
+#     print("\n" + "=" * 60)
+#     print("GENERATOR EVALUATION COMPLETED")
+#     print("=" * 60)
+
+#     print("\nMETRICS:")
+#     print("-" * 60)
+
+#     print(f"Faithfulness       : {results[0].score:.2f}")
+#     print(f"Answer Relevancy   : {results[1].score:.2f}")
+
+#     print(f"Threshold          : {THRESHOLD}")
+
+#     if results[0].success and results[1].success:
+#         print("Status             : PASS")
+#     else:
+#         print("Status             : FAIL")
+
+#     print("=" * 60)
+
+if __name__ == "__main__":
+    print_summary("generator", run())

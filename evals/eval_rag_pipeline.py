@@ -11,7 +11,7 @@ from deepeval.metrics import (
 )
 
 from src.rag_pipeline import RagPipeline
-#from evals.harness import load_goldens, summarize_by_metric, print_summary
+from evals.harness import load_goldens, summarize_by_metric, print_summary
 
 load_dotenv()
 
@@ -57,39 +57,39 @@ def run(rag):
         metrics=metrics,
     )
 
-    return result
+    #return result
 
 
-if __name__ == "__main__":
+# if __name__ == "__main__":
 
-    print("\n" + "=" * 60)
-    print("STARTING RAG PIPELINE EVALUATION")
-    print("=" * 60)
+#     print("\n" + "=" * 60)
+#     print("STARTING RAG PIPELINE EVALUATION")
+#     print("=" * 60)
 
-    rag = RagPipeline()
+#     rag = RagPipeline()
 
-    results = run(rag)
+#     results = run(rag)
 
-    print("\n" + "=" * 60)
-    print("RAG PIPELINE EVALUATION COMPLETED")
-    print("=" * 60)
+#     print("\n" + "=" * 60)
+#     print("RAG PIPELINE EVALUATION COMPLETED")
+#     print("=" * 60)
 
-    print("\nMetrics:")
-    print("-" * 60)
+#     print("\nMetrics:")
+#     print("-" * 60)
 
-    print(results)
+#     print(results)
 
-    print("=" * 60)
-#     result = evaluate(test_cases=test_cases, metrics=metrics)
-#     #return summarize_by_metric(result)
+#     print("=" * 60)
+    #result = evaluate(test_cases=test_cases, metrics=metrics)
+    return summarize_by_metric(result)
 
     
 
 
-# def run_local():
-#     """Standalone convenience: build the pipeline, then run."""
-#     return run(RagPipeline())
+def run_local():
+    """Standalone convenience: build the pipeline, then run."""
+    return run(RagPipeline())
 
 
-# if __name__ == "__main__":
-#     print_summary("rag_pipeline", run_local())
+if __name__ == "__main__":
+    print_summary("rag_pipeline", run_local())

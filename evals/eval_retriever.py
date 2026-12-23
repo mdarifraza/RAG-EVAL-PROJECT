@@ -7,9 +7,9 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import ContextualRecallMetric, ContextualPrecisionMetric
 
 from src.reranker import RerankingRetriever
-#from evals.harness import load_goldens, summarize_by_metric, print_summary
+from evals.harness import load_goldens, summarize_by_metric, print_summary
 from src.retriever import build_retriever
-#from evals.harness import load_goldens, summarize_by_metric
+from evals.harness import load_goldens, summarize_by_metric
 
 
 
@@ -66,32 +66,32 @@ def run(retriever):
             "golden_set": GOLDEN_PATH,
         },
     )
-    return result
-
-def run_local():
-    """Standalone convenience: build the retriever, then run."""
-    retriever = RerankingRetriever()
-    return run(retriever)
-
-
-if __name__ == "__main__":
-
-    print("Starting retriever evaluation...")
-
-    results = run_local()
-    
-    print("\n" + "=" * 60)
-    print("RETRIEVER EVALUATION COMPLETED")
-    print("=" * 60)
-
-    print(result)
-
-    
+    return summarize_by_metric(result)
 
 # def run_local():
 #     """Standalone convenience: build the retriever, then run."""
-#     return run(RerankingRetriever())
+#     retriever = RerankingRetriever()
+#     return run(retriever)
 
 
 # if __name__ == "__main__":
-#     print_summary("retriever", run_local())
+
+#     print("Starting retriever evaluation...")
+
+#     results = run_local()
+    
+#     print("\n" + "=" * 60)
+#     print("RETRIEVER EVALUATION COMPLETED")
+#     print("=" * 60)
+
+#     print(result)
+
+    
+
+def run_local():
+    """Standalone convenience: build the retriever, then run."""
+    return run(RerankingRetriever())
+
+
+if __name__ == "__main__":
+    print_summary("retriever", run_local())

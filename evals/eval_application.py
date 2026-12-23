@@ -8,7 +8,7 @@ from deepeval.metrics import GEval
 from deepeval.metrics.g_eval import Rubric
 
 from src.rag_pipeline import RagPipeline
-#from evals.harness import load_goldens, summarize_by_metric, print_summary
+from evals.harness import load_goldens, summarize_by_metric, print_summary
 
 load_dotenv()
 
@@ -16,9 +16,9 @@ GOLDEN_PATH = r"F:\RAG-EVAL-PROJECT\goldens\correctness_goldens.json"
 JUDGE_MODEL = "gpt-4o-mini"   # NOTE: differs from the other evals (gpt-4o-mini)
 THRESHOLD = 0.7
 
-def load_goldens(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+# def load_goldens(path):
+#     with open(path, "r", encoding="utf-8") as f:
+#         return json.load(f)
 
 
 def run(rag):
@@ -107,20 +107,20 @@ def run(rag):
 
     # 4. EVALUATE --- all three together
     result = evaluate(test_cases=test_cases, metrics=[correctness, completeness, style])
-    return result
-
-if __name__ == "__main__":
-    
-    print("Starting application evaluation...")
-
-    results = run(RagPipeline())
-
-    print("Application evaluation completed.")
-
-# def run_local():
-#     """Standalone convenience: build the pipeline, then run."""
-#     return run(RagPipeline())
-
+    return summarize_by_metric(result)
 
 # if __name__ == "__main__":
-#     print_summary("application", run_local())
+    
+#     print("Starting application evaluation...")
+
+#     results = run(RagPipeline())
+
+#     print("Application evaluation completed.")
+
+def run_local():
+    """Standalone convenience: build the pipeline, then run."""
+    return run(RagPipeline())
+
+
+if __name__ == "__main__":
+    print_summary("application", run_local())
